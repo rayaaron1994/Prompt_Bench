@@ -1,82 +1,128 @@
-Multi-agent AI evaluation, synthesis, and final-answer quality control.
 
-Prompt Bench sends one prompt to multiple AI models, evaluates their responses against a structured rubric, selects the strongest contributions, synthesizes a final answer, and runs a final QA check before delivery.
+# Prompt Bench
 
+**Multi-model AI evaluation, synthesis, and quality assurance.**
 
+Prompt Bench is an AI evaluation application that
+compares responses across multiple language models,
+scores them against a structured rubric, and synthesizes
+a final response with an additional quality check.
 
-What it does
+![Prompt Bench](promptbench.png)
 
-Stage
+## Overview
 
-Purpose
+AI-generated responses vary in accuracy, relevance,
+completeness, and clarity. Prompt Bench applies a
+structured quality assurance workflow to evaluate
+these differences before delivering a final answer.
 
-Generate
+## How It Works
 
-OpenAI, Claude, and Gemini answer the same prompt independently.
+| Stage | Function |
+|---|---|
+| Generate | OpenAI, Claude, and Gemini respond independently. |
+| Evaluate | Responses are judged anonymously. |
+| Score | Outputs are rated across five quality dimensions. |
+| Synthesize | The strongest contributions are combined. |
+| Validate | Final QA checks the synthesized response. |
+| Revise | Responses undergo revision when necessary. |
+| Log | Results are recorded for performance analysis. |
 
-Judge
+## Evaluation Rubric
 
-Responses are evaluated blindly so provider identity does not influence scoring.
+Each response is evaluated across five dimensions:
 
-Score
+- Factual Accuracy
+- Completeness
+- Relevance
+- Tone
+- Clarity
 
-Each response is rated on Factual Accuracy, Completeness, Relevance, Tone, and Clarity.
+Provider identities are concealed during evaluation
+to reduce provider-related judging bias and stored
+separately for subsequent analysis.
 
-Synthesize
+## Key Features
 
-The strongest contributions are combined into one final response.
+- Multi-model response generation
+- Blind evaluation and structured scoring
+- Rule-based tie handling
+- Multi-agent response synthesis
+- Automated quality checks and revisions
+- Provider retry and fallback handling
+- Analytics-ready run logging
+- Interactive Streamlit interface
 
-Final QA
+## Technology Stack
 
-The synthesized answer is checked before delivery and can trigger revision when needed.
+- Python
+- Streamlit
+- OpenAI API
+- Anthropic API
+- Google Gemini API
+- CSV-based logging
 
-Log
+## Project Structure
 
-Run-level results are saved for later analysis and model-performance comparisons.
+| File | Responsibility |
+|---|---|
+| `app.py` | Application interface |
+| `generators.py` | Model response generation |
+| `qa_engine.py` | Response evaluation and scoring |
+| `synthesis_engine.py` | Response synthesis |
+| `final_qa.py` | Final validation and revision |
+| `run_logger.py` | Performance logging |
+| `JUDGE_RUBRIC.md` | Evaluation standards |
 
-Why I built it
+## Getting Started
 
-My background in AI quality assurance made me interested in a simple question:
+Clone the repository:
 
-What happens if AI output is treated like something that should be tested, compared, and validated instead of automatically trusted?
+```bash
+git clone https://github.com/rayaaron1994/Prompt_Bench.git
+cd Prompt_Bench
+```
 
-Prompt Bench is my answer to that question. It applies structured QA thinking to multi-model AI workflows so strong outputs are preserved, weak outputs are challenged, and the final answer passes through one more quality gate before being shown.
+Install dependencies:
 
-Evaluation rubric
+```bash
+pip install -r requirements.txt
+```
 
-The QA Judge scores each response across five dimensions:
+Configure the required provider API credentials,
+then launch the application:
 
-Factual Accuracy
+```bash
+streamlit run app.py
+```
 
-Completeness
+## Project Motivation
 
-Relevance
+My professional background in AI quality assurance
+inspired me to explore how structured evaluation
+processes could be applied directly to AI-generated
+responses.
 
-Tone
+Rather than automatically trusting a single model,
+Prompt Bench treats AI outputs as something that
+should be tested, compared, and validated.
 
-Clarity
+The project combines AI evaluation, prompt engineering,
+workflow automation, and performance analytics within
+a single application.
 
-The judge evaluates responses anonymously, while provider identity is stored separately for later analytics.
+## Future Development
 
-Key features
+- Historical model performance dashboards
+- Evaluation across multiple prompt categories
+- Token usage and cost tracking
+- Human evaluation and feedback integration
 
-Multi-model response generation
+## Author
 
-Blind response evaluation
+Aaron Ray
 
-Structured quality scoring
+AI Quality Assurance | Applied AI | Business Intelligence
 
-Rule-based tie handling
-
-Multi-agent synthesis
-
-Final QA validation
-
-Automatic revision attempts
-
-Provider retry and fallback handling
-
-Analytics-ready run logging
-
-Streamlit interface
-
+[LinkedIn](https://linkedin.com/in/aaronray94)
